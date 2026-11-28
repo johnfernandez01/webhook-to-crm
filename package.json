@@ -1,0 +1,8 @@
+{
+  "name": "webhook-to-crm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample Node.js webhook receiver that verifies, de-duplicates and forwards form leads to a CRM API with retries.",
+  "scripts": { "start": "node src/receiver.js", "demo": "node src/demo.js" },
+  "engines": { "node": ">=18" }
+}
