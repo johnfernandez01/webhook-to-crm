@@ -1,0 +1,41 @@
+[
+  {
+    "label": "Valid lead",
+    "status": 202,
+    "response": {
+      "status": "forwarded",
+      "crm_id": "crm_0001"
+    }
+  },
+  {
+    "label": "Same lead sent twice (duplicate)",
+    "status": 200,
+    "response": {
+      "status": "duplicate"
+    }
+  },
+  {
+    "label": "CRM down for first 2 tries (retry with backoff)",
+    "status": 202,
+    "response": {
+      "status": "forwarded",
+      "crm_id": "crm_0002"
+    }
+  },
+  {
+    "label": "Invalid email (rejected)",
+    "status": 422,
+    "response": {
+      "errors": [
+        "valid email is required"
+      ]
+    }
+  },
+  {
+    "label": "Bad signature (rejected)",
+    "status": 401,
+    "response": {
+      "error": "bad signature"
+    }
+  }
+]

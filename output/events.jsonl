@@ -1,0 +1,7 @@
+{"t":"2026-11-28T01:12:52.840Z","event":"forwarded","id":101,"crm_id":"crm_0001","attempts":1}
+{"t":"2026-11-28T01:12:52.844Z","event":"duplicate_ignored","id":101}
+{"t":"2026-11-28T01:12:52.846Z","event":"crm_retry","attempt":1,"error":"CRM responded 503","external_id":"102"}
+{"t":"2026-11-28T01:12:52.947Z","event":"crm_retry","attempt":2,"error":"CRM responded 503","external_id":"102"}
+{"t":"2026-11-28T01:12:53.150Z","event":"forwarded","id":102,"crm_id":"crm_0002","attempts":3}
+{"t":"2026-11-28T01:12:53.152Z","event":"rejected","reason":"invalid","errors":["valid email is required"],"id":103}
+{"t":"2026-11-28T01:12:53.153Z","event":"rejected","reason":"bad_signature"}

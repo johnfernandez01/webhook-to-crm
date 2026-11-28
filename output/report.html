@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Webhook to CRM demo run</title>
+<style>body{font:14px system-ui,sans-serif;margin:0;background:#f4f6f9;color:#14213d}header{background:#0f2a4a;color:#fff;padding:22px 32px}h1{margin:0;font-size:22px}header p{margin:6px 0 0;opacity:.8}main{padding:24px 32px;display:grid;gap:20px}section{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 1px 3px #0002}h2{margin:0 0 10px;font-size:15px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid #e6e9ef;vertical-align:top}.s2{color:#1a7f37;font-weight:700}.s4,.s5{color:#c0392b;font-weight:700}pre{margin:0;background:#0d1b2a;color:#d6e4f0;padding:12px;border-radius:8px;font-size:12px;overflow:auto;white-space:pre-wrap}.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}</style>
+<header><h1>Webhook to CRM: sample run</h1><p>Demo data and a local mock CRM. Not a client project. Generated 2026-11-28.</p></header>
+<main><section><h2>Webhooks sent and receiver responses</h2><table><tr><th>Case</th><th>HTTP</th><th>Response</th></tr><tr><td>Valid lead</td><td class="s2">202</td><td><code>{"status":"forwarded","crm_id":"crm_0001"}</code></td></tr><tr><td>Same lead sent twice (duplicate)</td><td class="s2">200</td><td><code>{"status":"duplicate"}</code></td></tr><tr><td>CRM down for first 2 tries (retry with backoff)</td><td class="s2">202</td><td><code>{"status":"forwarded","crm_id":"crm_0002"}</code></td></tr><tr><td>Invalid email (rejected)</td><td class="s4">422</td><td><code>{"errors":["valid email is required"]}</code></td></tr><tr><td>Bad signature (rejected)</td><td class="s4">401</td><td><code>{"error":"bad signature"}</code></td></tr></table></section>
+<div class="cols"><section><h2>Event log (events.jsonl)</h2><pre>{"t":"2026-11-28T01:12:52.840Z","event":"forwarded","id":101,"crm_id":"crm_0001","attempts":1}
+{"t":"2026-11-28T01:12:52.844Z","event":"duplicate_ignored","id":101}
+{"t":"2026-11-28T01:12:52.846Z","event":"crm_retry","attempt":1,"error":"CRM responded 503","external_id":"102"}
+{"t":"2026-11-28T01:12:52.947Z","event":"crm_retry","attempt":2,"error":"CRM responded 503","external_id":"102"}
+{"t":"2026-11-28T01:12:53.150Z","event":"forwarded","id":102,"crm_id":"crm_0002","attempts":3}
+{"t":"2026-11-28T01:12:53.152Z","event":"rejected","reason":"invalid","errors":["valid email is required"],"id":103}
+{"t":"2026-11-28T01:12:53.153Z","event":"rejected","reason":"bad_signature"}</pre></section><section><h2>Contacts stored in the mock CRM</h2><pre>[
+  {
+    "id": "crm_0001",
+    "first_name": "Ava",
+    "last_name": "Martinez",
+    "email": "ava@example.com",
+    "company": "Brightside Dental",
+    "source": "web-form",
+    "notes": "Need a quote for a booking form.",
+    "external_id": "101"
+  },
+  {
+    "id": "crm_0002",
+    "first_name": "Ben",
+    "last_name": "Okafor",
+    "email": "ben@example.com",
+    "company": "Okafor Logistics",
+    "source": "landing-page",
+    "notes": "",
+    "external_id": "102"
+  }
+]</pre></section></div></main>

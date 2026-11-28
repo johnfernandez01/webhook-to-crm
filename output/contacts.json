@@ -1,0 +1,22 @@
+[
+  {
+    "id": "crm_0001",
+    "first_name": "Ava",
+    "last_name": "Martinez",
+    "email": "ava@example.com",
+    "company": "Brightside Dental",
+    "source": "web-form",
+    "notes": "Need a quote for a booking form.",
+    "external_id": "101"
+  },
+  {
+    "id": "crm_0002",
+    "first_name": "Ben",
+    "last_name": "Okafor",
+    "email": "ben@example.com",
+    "company": "Okafor Logistics",
+    "source": "landing-page",
+    "notes": "",
+    "external_id": "102"
+  }
+]
